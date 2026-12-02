@@ -36,14 +36,40 @@ window.SNORQL_CONFIG = {
     endpointLabel: "SPARQL Endpoint",
     metaDescription: "Explore AOP-Wiki RDF data with SPARQL",
     metaAuthor: "Marvin Martens",
+    // Line under the endpoint box with the loaded AOP-Wiki RDF release (engine 1.8.0+,
+    // dataversion.js), linked to the AOPWikiRDF commit that built it. The dataset is named
+    // by IRI: the VoID has several void:Dataset nodes and only this one has pav:version.
+    dataVersion: {
+        query: 'PREFIX pav: <http://purl.org/pav/>\n' +
+            'SELECT ?version ?date ?commit WHERE {\n' +
+            '  GRAPH <http://aopwiki.org/void> {\n' +
+            '    <https://aopwiki.rdf.bigcat-bioinformatics.org/AOPWikiRDF> pav:version ?version .\n' +
+            '    OPTIONAL { <https://aopwiki.rdf.bigcat-bioinformatics.org/AOPWikiRDF> pav:createdOn ?date }\n' +
+            '    OPTIONAL { <https://aopwiki.rdf.bigcat-bioinformatics.org/AOPWikiRDF> pav:createdWith ?commit }\n' +
+            '  }\n' +
+            '} LIMIT 1',
+        var: "version",
+        label: "Data version",
+        urlVar: "commit"
+    },
+    // Two footer rows: the project line, then the registries that list AOP-Wiki RDF.
     footer: [
-        { label: "AOP-Wiki", url: "https://aopwiki.org" }, " | ",
-        { label: "AOP-Wiki RDF", url: "https://aopwiki.rdf.bigcat-bioinformatics.org/sparql" }, " | ",
-        { label: "GitHub", url: "https://github.com/marvinm2/AOP-Wiki-Snorql-UI" },
-        " \u2014 doi:", { label: "10.1089/aivt.2021.0010", url: "https://doi.org/10.1089/aivt.2021.0010" },
-        " \u2014 ", { label: "UI: GPL-3.0", url: "https://www.gnu.org/licenses/gpl-3.0.html", title: "UI source code licence" },
-        " \u2014 ", { label: "Data: CC-BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/", title: "AOP-Wiki RDF dataset licence" },
-        " \u2014 ", { image: "assets/images/Logo-TGX.png", url: "https://www.maastrichtuniversity.nl/research/translational-genomics", alt: "TGX", height: 25 }
+        [
+            { label: "AOP-Wiki", url: "https://aopwiki.org" }, " | ",
+            { label: "AOP-Wiki RDF", url: "https://aopwiki.rdf.bigcat-bioinformatics.org/sparql" }, " | ",
+            { label: "GitHub", url: "https://github.com/marvinm2/AOP-Wiki-Snorql-UI" },
+            " \u2014 doi:", { label: "10.1089/aivt.2021.0010", url: "https://doi.org/10.1089/aivt.2021.0010" },
+            " \u2014 ", { label: "UI: GPL-3.0", url: "https://www.gnu.org/licenses/gpl-3.0.html", title: "UI source code licence" },
+            " \u2014 ", { label: "Data: CC-BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/", title: "AOP-Wiki RDF dataset licence" },
+            " \u2014 ", { image: "assets/images/Logo-TGX.png", url: "https://www.maastrichtuniversity.nl/research/translational-genomics", alt: "TGX", height: 25 }
+        ],
+        [
+            "Listed in: ",
+            { label: "YummyData", url: "https://yummydata.org/endpoint/142", title: "Daily endpoint checks and scores" }, " \u00b7 ",
+            { label: "KG-Registry", url: "https://kghub.org/kg-registry/resource/aopwiki-rdf/aopwiki-rdf.html" }, " \u00b7 ",
+            { label: "bio.tools", url: "https://bio.tools/aop-wiki_rdf" }, " \u00b7 ",
+            { label: "VHP4Safety", url: "https://cloud.vhp4safety.nl/service/aopwiki.html", title: "VHP4Safety cloud catalogue" }
+        ]
     ],
     linkouts: [
         { label: "API", url: "/api/docs", icon: "cloud" },

@@ -18,11 +18,22 @@ for (const t of ['aop', 'keyEvent', 'stressor', 'chemical', 'taxon']) {
 }
 
 // Every local image referenced from config.js must be in images/.
-const refs = [c.logo && c.logo.src, c.favicon].concat((c.footer || []).map((i) => i && i.image));
+const footerItems = (c.footer || []).every(Array.isArray) ? [].concat(...c.footer) : (c.footer || []);
+const refs = [c.logo && c.logo.src, c.favicon].concat(footerItems.map((i) => i && i.image));
+assert.ok(refs.includes('assets/images/Logo-TGX.png'), 'the footer still shows the TGX logo');
 for (const ref of refs.filter((r) => typeof r === 'string' && r.startsWith('assets/images/'))) {
   const file = path.join(__dirname, '..', 'images', ref.slice('assets/images/'.length));
   assert.ok(fs.existsSync(file), `missing image ${ref}`);
 }
+
+// The data version line (engine 1.8.0+) names the dataset that carries pav:version.
+assert.ok(c.dataVersion && /AOPWikiRDF> pav:version \?version/.test(c.dataVersion.query), 'dataVersion query names the dataset');
+assert.strictEqual(c.dataVersion.var, 'version');
+
+// Second footer row: the registries that list AOP-Wiki RDF, all https.
+const listed = c.footer[1].filter((i) => i && i.url).map((i) => i.url);
+assert.strictEqual(listed.length, 4);
+assert.ok(listed.every((u) => u.startsWith('https://')), 'registry links are https');
 
 // script.sh rewrites these keys line by line, so each must stay on one line.
 const src = fs.readFileSync(path.join(__dirname, '..', 'config.js'), 'utf8');

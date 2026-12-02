@@ -97,6 +97,15 @@ footer a:hover {
     border-color: rgba(255,255,255,0.2);
 }
 
+/* Data version line under the endpoint box (engine 1.8.0+): light text on the navy bar. */
+.navbar-default .data-version {
+    color: rgba(255,255,255,0.75);
+}
+.navbar-default .data-version a {
+    color: #fff;
+    text-decoration: underline;
+}
+
 .navbar-default .form-control {
     border-color: rgba(255,255,255,0.2);
 }
