@@ -123,6 +123,21 @@ services:
       - DBA_PASSWORD=${DBA_PASSWORD:?set DBA_PASSWORD}
       - SPARQL_UPDATE=false
       - VIRT_Parameters_DirsAllowed=., ../vad, /usr/share/proj, /database/data
+      # Result caps, raised from Virtuoso's defaults of 10000 each. Those defaults truncate
+      # silently: no warning in the response, and an explicit LIMIT above the cap does not
+      # override them, so a published query just returns a wrong, short answer. AOPQ019 and
+      # AOPQ027 in AOP-Wiki-Queries were cut at 10000 of 17005 and 19856 rows, and a CONSTRUCT
+      # at 10000 triples. MaxQueryExecutionTime (60s) stays the real guard against runaway
+      # queries.
+      #
+      # These VIRT_* variables only take effect when /database/virtuoso.ini does not yet exist:
+      # the image's entrypoint applies them inside `if [ ! -f virtuoso.ini ]`. This store's ini
+      # has lived on GlusterFS since July 2026, so setting them here changed nothing by itself.
+      # They are kept so a rebuilt database starts with the right values; to change a live store
+      # edit /database/virtuoso.ini through the container (it is root-owned 0640 on the volume,
+      # so not writable from the host as a non-root user) and restart the service.
+      - VIRT_SPARQL_ResultSetMaxRows=100000
+      - VIRT_SPARQL_MaxConstructTriples=100000
     volumes:
       - /mnt/gluster/docker/aopwiki-snorql/virtuoso-data:/database
     # Room for the shutdown checkpoint. Swarm's default of 10s can kill Virtuoso while it
