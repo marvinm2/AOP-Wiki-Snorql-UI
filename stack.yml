@@ -8,7 +8,7 @@ services:
   snorql:
     # Pinned to the digest the service runs (engine 1.5.1, examples from the AOP-Wiki-Queries
     # index, 2026-11-12): docker stack deploy re-resolves a plain tag. Bump this with every UI release.
-    image: ghcr.io/marvinm2/aop-wiki-snorql-ui@sha256:e37c32fdd5d880eeba2159692c0a2ea5b039dd6d00a498a1c89ca97f41e70f7a
+    image: ghcr.io/marvinm2/aop-wiki-snorql-ui@sha256:303f29ccc394ece33eb5e67def9fbb2acf318af1e0c45c78354fd4a85eedc648
     networks:
       - core
     environment:
