@@ -76,6 +76,19 @@ window.SNORQL_CONFIG = {
         { label: "Dashboard", url: "https://aopwiki-dashboard.vhp4safety.nl", icon: "stats" },
         { label: "Schema", url: "https://github.com/marvinm2/AOPWikiRDF/blob/master/docs/schema.md", icon: "book" }
     ],
+    // AOPO terms by name: AOPO:adverse_outcome_pathway is sent as AOPO:0000062
+    // (engine labelnames.js, FORK.md "Term names"). The names are the labels the endpoint has.
+    labelPrefixes: {
+        AOPO: {
+            namespace: "http://purl.obolibrary.org/obo/AOPO_",
+            idPattern: "^\\d{7}$",
+            query: 'SELECT ?term ?label ?short WHERE {\n' +
+                '  ?term <http://www.w3.org/2000/01/rdf-schema#label> ?label .\n' +
+                '  OPTIONAL { ?term <http://www.geneontology.org/formats/oboInOwl#shorthand> ?short }\n' +
+                '  FILTER(STRSTARTS(STR(?term), "http://purl.obolibrary.org/obo/AOPO_"))\n' +
+                '}'
+        }
+    },
     namespaces: {
         // Standard RDF prefixes
         rdf: "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
@@ -92,6 +105,7 @@ window.SNORQL_CONFIG = {
         "aop.relationships": "https://identifiers.org/aop.relationships/",
         "aop.stressor": "https://identifiers.org/aop.stressor/",
         aopo: "http://aopkb.org/aop_ontology#",
+        AOPO: "http://purl.obolibrary.org/obo/AOPO_",
 
         // Chemical identifiers
         cas: "https://identifiers.org/cas/",
@@ -214,7 +228,7 @@ window.SNORQL_CONFIG = {
         }
     },
     welcomeTitle: "AOP-Wiki RDF Explorer",
-    welcomeMessage: "<p>Browse and run SPARQL queries against the AOP-Wiki RDF endpoint.</p><ul><li><strong>Browse examples</strong> in the tree on the right — queries are organised by Adverse Outcome Pathways, Key Events, Key Event Relationships, Stressors, and federated queries</li><li><strong>Edit parameters</strong> to customise queries for your AOP, KE, or stressor of interest</li><li><strong>Write your own SPARQL</strong> directly in the editor below — namespace prefixes for the AOP ontology and identifier services are pre-loaded</li></ul>",
+    welcomeMessage: "<p>Browse and run SPARQL queries against the AOP-Wiki RDF endpoint.</p><ul><li><strong>Browse examples</strong> in the tree on the right — queries are organised by Adverse Outcome Pathways, Key Events, Key Event Relationships, Stressors, and federated queries</li><li><strong>Edit parameters</strong> to customise queries for your AOP, KE, or stressor of interest</li><li><strong>Write your own SPARQL</strong> directly in the editor below — namespace prefixes for the AOP ontology and identifier services are pre-loaded</li><li><strong>Name AOP Ontology terms</strong> by their label, e.g. <code>AOPO:adverse_outcome_pathway</code> for <code>AOPO:0000062</code>; typing <code>AOPO:</code> lists the names</li></ul>",
 
     // ---- Phase 9: Query Reliability knobs ----
     // queryTimeoutMs: XHR timeout in milliseconds. Hung requests fail in bounded
