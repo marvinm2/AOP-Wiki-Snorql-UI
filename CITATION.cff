@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "AOP-Wiki RDF Explorer"
+abstract: "SPARQL query interface for the AOP-Wiki RDF endpoint: the AOP-Wiki instance of the Snorql UI, with its configuration, theme, example queries and deployment stack."
+authors:
+  - family-names: Martens
+    given-names: Marvin
+    orcid: "https://orcid.org/0000-0003-2230-0840"
+    affiliation: "Department of Translational Genomics, Maastricht University"
+  - family-names: Ammar
+    given-names: Ammar
+    orcid: "https://orcid.org/0000-0002-8399-8990"
+    affiliation: "Maastricht University"
+  - family-names: Willighagen
+    given-names: Egon
+    orcid: "https://orcid.org/0000-0001-7542-0286"
+    affiliation: "Department of Translational Genomics, Maastricht University"
+license: GPL-3.0
+repository-code: "https://github.com/marvinm2/AOP-Wiki-Snorql-UI"
+url: "https://aopwiki.rdf.bigcat-bioinformatics.org/"
+keywords:
+  - AOP-Wiki
+  - adverse outcome pathways
+  - RDF
+  - SPARQL
+  - Snorql
+preferred-citation:
+  type: article
+  title: "Providing Adverse Outcome Pathways from the AOP-Wiki in a Semantic Web Format to Increase Usability and Accessibility of the Content"
+  authors:
+    - family-names: Martens
+      given-names: Marvin
+      orcid: "https://orcid.org/0000-0003-2230-0840"
+    - family-names: Evelo
+      given-names: Chris T.
+      orcid: "https://orcid.org/0000-0002-5301-3142"
+    - family-names: Willighagen
+      given-names: Egon L.
+      orcid: "https://orcid.org/0000-0001-7542-0286"
+  journal: "Applied In Vitro Toxicology"
+  volume: 8
+  issue: 1
+  start: 2
+  end: 13
+  year: 2022
+  doi: "10.1089/aivt.2021.0010"
+references:
+  - type: software
+    title: "Snorql-UI"
+    authors:
+      - name: "WikiPathways"
+    repository-code: "https://github.com/wikipathways/Snorql-UI"
+    license: GPL-3.0
